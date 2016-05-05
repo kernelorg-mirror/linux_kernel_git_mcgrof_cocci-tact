@@ -53,14 +53,12 @@ void *thread_party(void *t)
 {
 	long tid = (long)t;
 
-	pthread_mutex_lock(&party->mutex);
 	eat(tid);
 
 	if (tid % 2 == 1)
 		sleep(1);
 
 	cleanup(tid);
-	pthread_mutex_unlock(&party->mutex);
 
 	pthread_exit(NULL);
 }
