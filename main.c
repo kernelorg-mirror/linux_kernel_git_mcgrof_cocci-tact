@@ -42,6 +42,7 @@ void eat(long tid)
 	bool eat_in_order = true;
 	long t;
 
+	pthread_mutex_lock(&party->mutex);
 	/* If anyone ate out of place lets take notice of that... */
 	for (t=0; t < NUM_THREADS; t++) {
 		if (t == tid)
@@ -56,6 +57,7 @@ void eat(long tid)
 	if (party->food[tid])
 		if (eat_in_order)
 			party->food[tid] = 0;
+	pthread_mutex_unlock(&party->mutex);
 }
 
 void cleanup(long tid)
