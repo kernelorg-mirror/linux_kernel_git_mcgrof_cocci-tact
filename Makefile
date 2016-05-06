@@ -5,3 +5,7 @@ main: main.c
 
 clean:
 	rm -f main
+
+coccicheck:
+
+	pycocci fix-lock.cocci ./
