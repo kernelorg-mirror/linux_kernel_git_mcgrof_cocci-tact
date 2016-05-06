@@ -119,6 +119,8 @@ void show_party(struct bin *party)
 	printf(" ]\n");
 }
 
+#define pthread_mutex_protects_3(mutex, var1, var2, var3)
+
 int main(int argc, char *argv[])
 {
 	pthread_t threads[NUM_THREADS];
@@ -142,6 +144,10 @@ int main(int argc, char *argv[])
 	show_party(party);
 
 	pthread_mutex_init(&party->mutex, NULL);
+	pthread_mutex_protects_3(&party->mutex,
+				 party->food,
+				 party->trash,
+				 party->tid_status);
 
 	pthread_attr_init(&attr);
 	pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_JOINABLE);
